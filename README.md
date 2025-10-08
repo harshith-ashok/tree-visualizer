@@ -1,43 +1,101 @@
-# Svelte + Vite
+# Tree Visualizer
 
-This template should help get you started developing with Svelte in Vite.
+A small interactive Svelte app to visualize tree data structures and animate tree traversals (preorder, inorder, postorder) using D3 for layout and DaisyUI/Tailwind for UI.
 
-## Recommended IDE Setup
+This project is intended as an educational demo: click any node in the visualized tree then pick a traversal to watch the visit order animate.
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+---
 
-## Need an official Svelte framework?
+## Quick demo
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+- Click a node on the SVG tree.
+- Use the traversal buttons (Preorder / Inorder / Postorder) to animate.
+- The traversal order will be shown as badges below the controls.
 
-## Technical considerations
+---
 
-**Why use this over SvelteKit?**
+## Features
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+- Responsive D3 tree layout (uses a viewBox so the tree scales).
+- Preorder, Inorder, Postorder traversals implemented and animated.
+- Node selection with visual highlighting and hover interaction.
+- Simple, clean UI using Tailwind + DaisyUI components.
 
-This template contains as little as possible to get started with Vite + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+---
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+## Tech stack
 
-**Why include `.vscode/extensions.json`?**
+- Svelte (v5)
+- Vite
+- D3 (v7)
+- Tailwind CSS + DaisyUI
 
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
+---
 
-**Why enable `checkJs` in the JS template?**
+## Requirements
 
-It is likely that most cases of changing variable types in runtime are likely to be accidental, rather than deliberate. This provides advanced typechecking out of the box. Should you like to take advantage of the dynamically-typed nature of JavaScript, it is trivial to change the configuration.
+- Node.js (16+ recommended)
+- npm
 
-**Why is HMR not preserving my local component state?**
+---
 
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/sveltejs/svelte-hmr/tree/master/packages/svelte-hmr#preservation-of-local-state).
+## Install
 
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
+Open a terminal at the project root and run:
 
-```js
-// store.js
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```bash
+npm install
 ```
+
+This will install dev and runtime dependencies (Vite, Svelte, D3, DaisyUI, etc.).
+
+---
+
+## Run (development)
+
+Start the dev server locally:
+
+```bash
+npm run dev
+```
+
+Vite will print a local URL (by default http://localhost:5173). Open that in your browser.
+
+---
+
+## Build / Preview
+
+To make a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## Project structure (important files)
+
+- `src/Tree.svelte` — Main UI + D3 tree layout and traversal logic.
+- `src/treeData.js` — Example tree data used to build the layout.
+- `src/App.svelte` and `src/main.js` — App entry and wiring for Svelte + Vite.
+- `package.json` — Scripts and dependencies.
+
+---
+
+## How it works
+
+- The app loads a JSON-like tree from `src/treeData.js` and converts it to a D3 hierarchy.
+- D3's `tree()` layout computes x/y positions for nodes and links.
+- SVG elements (lines + groups) are created and positioned using those coordinates.
+- When a node is clicked we store the selected node; traversal functions (preorder, inorder, postorder) walk the D3 hierarchy and return an ordered list of nodes.
+- `animateTraversal` highlights nodes in sequence using D3 transitions and updates a badge list showing the node names in visit order.
+
+---
+
+## Extending the project
+
+- Add pan & zoom to the SVG (d3-zoom) so users can explore very large trees.
+- Allow dynamic editing of the tree (add/remove nodes) and re-layout.
+- Add more traversal visualizations (level-order / BFS, iterative algorithms).
+- Export traversal as text or animated GIF.
