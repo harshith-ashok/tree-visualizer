@@ -19,9 +19,7 @@
   };
 </script>
 
-<main
-  class="min-h-screen bg-gray-100 flex flex-col items-center justify-center p-8"
->
+<main class="min-h-screen flex flex-col items-center justify-center p-8">
   <h1 class="text-3xl font-bold mb-6 text-gray-800">
     Tree Traversal Visualizer
   </h1>
